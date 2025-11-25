@@ -7,7 +7,7 @@ CrossNet (MRX) model on a test mix we built ourselves using the Divide and Remas
 
 **Authors:** Ishan Dhingra, Karthik Periasamy
 
-**Report:** [DSP_Project_Report.pdf](report/DSP_Project_Report.pdf)
+**Report:** [Cocktail_Fork_Problem_Report.pdf](report/Cocktail_Fork_Problem_Report.pdf)
 
 ## Background
 
@@ -57,7 +57,7 @@ git lfs install
 git clone https://github.com/merlresearch/cocktail-fork-separation.git
 cd cocktail-fork-separation
 pip install -r requirements.txt
-python separate.py --audio-path ../DSP_Project/audio/custom_mix/mixture.wav --out-dir out/custom_mix
+python separate.py --audio-path ../cocktail-fork-problem/audio/custom_mix/mixture.wav --out-dir out/custom_mix
 ```
 
 This writes `speech.wav`, `music.wav` and `sfx.wav` to the output directory. The input
@@ -134,16 +134,16 @@ The tests in `tests/` check:
   Energy at Silence (PES) reported in the paper.
 
 Results on our mix followed the trends reported in the paper. See the
-[report](report/DSP_Project_Report.pdf) for the full discussion.
+[report](report/Cocktail_Fork_Problem_Report.pdf) for the full discussion.
 
 ## Repository layout
 
 ```
-report/DSP_Project_Report.pdf   final project report
-audio/custom_mix/mixture.wav    DnR-style test mixture (Ableton)
-audio/custom_mix/stems/         ground-truth speech / music / sfx stems
-evaluate.py                     SI-SDR, oracle PSF and overlap-scenario evaluation
-tests/                          pytest suite (metrics, paper numbers, test-mix checks)
+report/Cocktail_Fork_Problem_Report.pdf   final project report
+audio/custom_mix/mixture.wav              DnR-style test mixture (Ableton)
+audio/custom_mix/stems/                   ground-truth speech / music / sfx stems
+evaluate.py                               SI-SDR, oracle PSF and overlap-scenario evaluation
+tests/                                    pytest suite (metrics, paper numbers, test-mix checks)
 ```
 
 We also tested on real-world film and anime soundtrack clips. Those clips are copyrighted, so
