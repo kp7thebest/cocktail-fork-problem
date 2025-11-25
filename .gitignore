@@ -6,3 +6,11 @@ Screenshot*.png
 # Copyrighted material kept locally only
 references/
 audio/real_world/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Separated outputs from the MRX model
+out/

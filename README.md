@@ -88,6 +88,41 @@ Ableton Live following the DnR mixing rules:
 The three stems in `audio/custom_mix/stems/` sum exactly to the mixture, so they can be used
 as ground truth when scoring the separated outputs.
 
+## Evaluation and tests (Python)
+
+`evaluate.py` implements the paper's objective metrics: SI-SDR / SI-SDRi (Table 2), the
+oracle phase-sensitive mask upper bound, and the 1 s overlap-scenario breakdown with
+Predicted Energy at Silence (Table 4).
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python evaluate.py                              # lower/upper bounds for the custom mix
+python evaluate.py --estimates out/custom_mix   # also score the MRX outputs
+pytest                                          # run the test suite
+```
+
+On the custom mix (paper values at 44.1 kHz in brackets):
+
+| SI-SDR [dB]        | Music         | Speech       | SFX           |
+|--------------------|---------------|--------------|---------------|
+| No processing      | −11.8 [−6.8]  | 9.3 [1.0]    | −13.3 [−5.0]  |
+| Oracle PSF (64 ms) | 6.9 [11.6]    | 18.8 [17.8]  | 8.1 [13.7]    |
+
+Speech starts higher than in DnR because it sits ~13 LU above music and SFX in our mix
+(−16.8 LUFS vs. about −30 LUFS), against DnR's 7 LU gap.
+
+The tests in `tests/` check:
+
+- **Metrics:** SI-SDR scale invariance, SI-SDR against a known SNR, and PES.
+- **STFT settings:** MRX's 32/64/256 ms windows round to 1024/2048/8192 samples at 44.1 kHz.
+- **Paper numbers:** Table 2 agrees with the SI-SDRi values quoted in the abstract.
+- **Test mix:** it follows the DnR recipe. It is 44.1 kHz, the stems sum to the mixture, and speech
+  sits at about −17 LUFS, the loudest of the three.
+- **MRX outputs:** every source improves on the mixture, and every source stays below the oracle.
+  These tests read the outputs from `out/custom_mix` or `$MRX_ESTIMATES`, and they skip if the
+  outputs are missing.
+
 ## Findings
 
 - **Speech:** clean and intelligible, even where all three sources overlap.
@@ -107,6 +142,8 @@ Results on our mix followed the trends reported in the paper. See the
 report/DSP_Project_Report.pdf   final project report
 audio/custom_mix/mixture.wav    DnR-style test mixture (Ableton)
 audio/custom_mix/stems/         ground-truth speech / music / sfx stems
+evaluate.py                     SI-SDR, oracle PSF and overlap-scenario evaluation
+tests/                          pytest suite (metrics, paper numbers, test-mix checks)
 ```
 
 We also tested on real-world film and anime soundtrack clips. Those clips are copyrighted, so
